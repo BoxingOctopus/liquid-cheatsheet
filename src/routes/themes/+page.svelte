@@ -72,13 +72,13 @@
 	<SectionLinks links={[['nesting', 'What wraps what'], ['folders', 'Folders'], ['choose', 'Where to put code'], ['request', 'When Liquid runs'], ['scope', 'Snippets and scope'], ['schema', 'Schema'], ['settings', 'Setting types'], ['json', 'JSON templates'], ['new', 'New in 2026'], ['limits', 'Limits']]} />
 </StickyBar>
 
-<main class="wrap">
-	<section id="nesting">
+<main id="main" class="wrap">
+	<section class="section" id="nesting">
 		<h2>What wraps what</h2>
 		<ThemeMap />
 	</section>
 
-	<section id="folders">
+	<section class="section" id="folders">
 		<h2>The folders</h2>
 		<div class="tree">
 			{#each folders as [folder, what] (folder)}
@@ -87,9 +87,9 @@
 		</div>
 	</section>
 
-	<section id="choose">
+	<section class="section" id="choose">
 		<h2>Where should this code go?</h2>
-		<div class="cards choose">
+		<div class="trio choose">
 			{#each choose as c (c.a)}
 				<Card>
 					<p class="text-[15px] text-muted">{c.q}</p>
@@ -100,13 +100,13 @@
 		</div>
 	</section>
 
-	<section id="request">
+	<section class="section" id="request">
 		<h2>When Liquid runs</h2>
 		<Request />
 		<p>The <a href="{resolve('/recipes')}#refresh">add-to-cart recipe</a> uses that shortcut.</p>
 	</section>
 
-	<section id="scope">
+	<section class="section" id="scope">
 		<h2>What a snippet can see</h2>
 		<Scope />
 		<CodeBlock
@@ -118,7 +118,7 @@
 		</Callout>
 	</section>
 
-	<section id="schema">
+	<section class="section" id="schema">
 		<h2>Section schema</h2>
 		<p class="intro">JSON at the bottom of a section or block that tells the theme editor what it is.</p>
 		<div class="pair">
@@ -134,7 +134,7 @@
 		</div>
 	</section>
 
-	<section id="settings">
+	<section class="section" id="settings">
 		<h2>Setting types</h2>
 		<div class="tree">
 			{#each settingTypes as [kind, types] (kind)}
@@ -146,7 +146,7 @@
 		</Callout>
 	</section>
 
-	<section id="json">
+	<section class="section" id="json">
 		<h2>JSON templates and section groups</h2>
 		<p class="intro">The theme editor writes these files too, so expect your edits and the merchant’s to meet here.</p>
 		<div class="pair">
@@ -155,7 +155,7 @@
 		</div>
 	</section>
 
-	<section id="new">
+	<section class="section" id="new">
 		<h2>New in 2026: block and partial</h2>
 		<p>
 			Templates can now be written in Liquid from theme blocks, with regions that JavaScript refreshes. Both tags arrived in the July 2026
@@ -176,7 +176,7 @@
 		</div>
 	</section>
 
-	<section id="limits">
+	<section class="section" id="limits">
 		<h2>Limits</h2>
 		<div class="limits">
 			{#each limits as [n, what] (what)}

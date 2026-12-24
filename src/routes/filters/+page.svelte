@@ -37,9 +37,9 @@
 	<SectionLinks {links} />
 </StickyBar>
 
-<main class="wrap">
+<main id="main" class="wrap">
 	{#each groups as group (group.id)}
-		<section id={group.id}>
+		<section class="section" id={group.id}>
 			<h2>{group.title}</h2>
 			<p class="intro">{group.intro}{#if !group.core}&nbsp;These need a real store, so outputs show the shape to expect.{/if}</p>
 			<Table classes={{ div: 'ref-table' }} hoverable={false}>

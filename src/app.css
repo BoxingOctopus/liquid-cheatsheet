@@ -2,6 +2,8 @@
    The look: bottle-green glass, mint paper, and one colour code used everywhere —
    lime for {{ output }}, sky for {% logic %}, apricot for filters. */
 @import 'tailwindcss';
+/* The layout every cheat sheet site shares. In a layer, so Flowbite's utility classes override it. */
+@import './skeleton.css' layer(components);
 @source '../node_modules/flowbite-svelte/dist';
 
 /* Dark mode follows the site's theme toggle (data-theme on <html>), or the system setting when no
@@ -64,6 +66,19 @@
 }
 
 :root {
+  /* Shape and type, read by skeleton.css. The colours it reads are below. */
+  --radius: 16px;
+  --h1-font: 750 clamp(39px, 6.4vw, 68px)/0.98 var(--font-display);
+  --h1-track: -0.03em;
+  --h2-font: 700 28px/1.15 var(--font-display);
+  --brand-font: 700 17px/1 var(--font-display);
+  --focus: var(--accent);
+  --nav-bg: var(--glass);
+  --nav-fg: var(--glass-fg);
+  --slab: var(--glass);
+  --slab-fg: var(--glass-fg);
+  --code-bg: var(--chip);
+
   --bg: #e9f4ea;
   --surface: #f8fcf7;
   --fg: #0f2b20;
@@ -107,39 +122,29 @@
 /* Element defaults. In a layer, so Flowbite's utility classes override them. */
 @layer base {
   [hidden] { display: none !important; }
-  body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; }
-  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
-  h1 { font-weight: 750; font-size: clamp(38px, 7vw, 68px); line-height: 0.98; letter-spacing: -0.03em; }
-  h2 { font-weight: 700; font-size: 28px; line-height: 1.15; letter-spacing: -0.015em; }
-  h3 { font-weight: 650; font-size: 18px; line-height: 1.25; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); }
   p { max-width: 68ch; }
   a { color: var(--accent); text-underline-offset: 3px; }
   a:not([class]) { text-decoration: underline; }
   code, kbd { font-family: var(--font-mono); font-size: 0.88em; font-variant-ligatures: none; }
   :not(pre) > code { background: var(--chip); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
   strong, b { font-weight: 650; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 }
 
 @layer components {
-  .wrap { max-width: 1080px; margin-inline: auto; padding-inline: max(18px, env(safe-area-inset-left, 0px)) max(18px, env(safe-area-inset-right, 0px)); }
-
   /* The always-dark top of each page. It ends in a liquid surface (Wave.svelte). */
   .top { background: var(--glass); color: var(--fg); }
 
-  .sticky-bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); }
-  .toc { display: flex; flex-wrap: wrap; gap: 6px; padding-block: 10px; }
-  @media (max-width: 640px) {
-    .toc { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-  }
-
-  section { padding-block: 48px 0; display: grid; gap: 18px; scroll-margin-top: calc(var(--sticky-h, 60px) - 24px); }
   /* Let grid children shrink, so a wide line that scrolls on its own can't widen the page. */
-  section > *, .cards > *, .pair > * { min-width: 0; }
+  .trio > *, .pair > * { min-width: 0; }
+  /* Code stays in bottle glass, buttons included (data-theme="dark" on the panel sets the rest). */
+  .panel { --surface: var(--glass); --rule: var(--glass-rule); --muted: var(--glass-muted); --code-bg: #14392c; --focus: #b6ea6f; color: var(--glass-fg); }
+  .site-header, .top { --focus: #b6ea6f; }
+
   .intro { color: var(--muted); }
 
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; align-items: start; }
+  .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; align-items: start; }
   .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; align-items: start; }
   .font-mono { font-variant-ligatures: none; }
   .stack { display: grid; gap: 12px; min-width: 0; align-content: start; }

@@ -103,13 +103,13 @@
 	<SectionLinks {links} />
 </StickyBar>
 
-<main class="wrap">
+<main id="main" class="wrap">
 	<div hidden={!!term}>
-		<section id="syntax">
+		<section class="section" id="syntax">
 			<h2>Syntax in one minute</h2>
 			<Anatomy />
 			<FilterChain />
-			<div class="cards">
+			<div class="trio">
 				<div class="stack"><h3>Dots and brackets</h3><CodeBlock {...examples.dot} tryIt /></div>
 				<div class="stack"><h3>Items by position</h3><CodeBlock {...examples.index} tryIt /></div>
 				<div class="stack"><h3>A variable’s name in a variable</h3><CodeBlock {...examples.self} tryIt /></div>
@@ -117,7 +117,7 @@
 			<p>Want them all? There are <a href={resolve('/filters')}>{filterCount} filters</a>, each with an example.</p>
 		</section>
 
-		<section id="truth">
+		<section class="section" id="truth">
 			<h2>What counts as true</h2>
 			<p class="intro">Only <code>nil</code> and <code>false</code> are false. To ask “is there anything in here?”, compare with <code>blank</code>.</p>
 			<div class="truth">
@@ -135,7 +135,7 @@
 			</div>
 		</section>
 
-		<section id="operators">
+		<section class="section" id="operators">
 			<h2>Operators, and the order they run in</h2>
 			<div class="pair">
 				<Table classes={{ div: 'ref-table' }} hoverable={false}>
@@ -153,17 +153,17 @@
 			</div>
 		</section>
 
-		<section id="loops">
+		<section class="section" id="loops">
 			<h2>Inside a loop</h2>
 			<Loop />
-			<div class="cards">
+			<div class="trio">
 				<CodeBlock {...examples.for} tryIt />
 				<CodeBlock {...examples.forParams} tryIt />
 				<CodeBlock {...examples.breakContinue} tryIt />
 			</div>
 		</section>
 
-		<section id="whitespace">
+		<section class="section" id="whitespace">
 			<h2>Whitespace</h2>
 			<p class="intro">Tags leave blank lines behind. A hyphen inside a delimiter eats the whitespace on that side.</p>
 			<div class="pair">
@@ -174,7 +174,7 @@
 	</div>
 
 	{#each groups as group (group.id)}
-		<section id={group.id}>
+		<section class="section" id={group.id}>
 			<h2>{group.title}</h2>
 			<p class="intro">{@html group.intro}</p>
 			<div class="tags">
@@ -196,7 +196,7 @@
 	{/if}
 
 	<div hidden={!!term}>
-		<section id="gotchas">
+		<section class="section" id="gotchas">
 			<h2>Things that will bite you</h2>
 			<div class="pair">
 				{#each gotchas as g (g.title)}

@@ -5,14 +5,14 @@
 		<div class="box group">
 			<p><b>Section group</b> <code>sections/header-group.json</code></p>
 			<div class="row">
-				<div class="box section"><p><b>Section</b> <code>announcement</code></p></div>
-				<div class="box section"><p><b>Section</b> <code>header</code></p></div>
+				<div class="box part"><p><b>Section</b> <code>announcement</code></p></div>
+				<div class="box part"><p><b>Section</b> <code>header</code></p></div>
 			</div>
 		</div>
 		<div class="box template">
 			<p><b>Template</b> <code>templates/product.json</code> <span>prints at <code>content_for_layout</code></span></p>
 			<div class="row">
-				<div class="box section grow">
+				<div class="box part grow">
 					<p><b>Section</b> <code>sections/main-product.liquid</code></p>
 					<div class="row">
 						<div class="box block">
@@ -22,7 +22,7 @@
 						<div class="box snippet"><p><b>Snippet</b> <code>snippets/price.liquid</code></p></div>
 					</div>
 				</div>
-				<div class="box section">
+				<div class="box part">
 					<p><b>Section</b> <code>featured-collection</code></p>
 					<div class="box snippet"><p><b>Snippet</b> <code>product-card</code></p></div>
 				</div>
@@ -45,8 +45,8 @@
 	.row > * { flex: 1 1 200px; }
 	.row > .grow { flex-grow: 2.4; }
 	.template { border-style: dashed; border-color: var(--muted); }
-	.section { border-color: var(--logic); }
-	.section > p b, .s { color: var(--logic); }
+	.part { border-color: var(--logic); }
+	.part > p b, .s { color: var(--logic); }
 	.block { border-color: var(--output); }
 	.block > p b, .b { color: var(--output); }
 	.snippet { border-color: var(--filter); border-style: dotted; }

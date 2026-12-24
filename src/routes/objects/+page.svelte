@@ -27,14 +27,14 @@
 	<SectionLinks links={[['map', 'Map'], ['globals', 'Everywhere'], ['templates', 'By template'], ['properties', 'Properties'], ['metafields', 'Metafields']]} />
 </StickyBar>
 
-<main class="wrap">
-	<section id="map" hidden={!!term}>
+<main id="main" class="wrap">
+	<section class="section" id="map" hidden={!!term}>
 		<h2>How they connect</h2>
 		<ObjectGraph />
 	</section>
 
 	{#if shownGlobals.length}
-		<section id="globals">
+		<section class="section" id="globals">
 			<h2>Available everywhere</h2>
 			<p class="intro">These work in any file, snippets included.</p>
 			<dl>
@@ -45,7 +45,7 @@
 		</section>
 	{/if}
 
-	<section id="templates" hidden={!!term}>
+	<section class="section" id="templates" hidden={!!term}>
 		<h2>What each template adds</h2>
 		<p class="intro">Outside its own template, an object like <code>product</code> is <code>nil</code>. Look one up by handle, or take it from a setting.</p>
 		<Table classes={{ div: 'ref-table' }} hoverable={false}>
@@ -59,7 +59,7 @@
 	</section>
 
 	{#if shownObjects.length}
-		<section id="properties">
+		<section class="section" id="properties">
 			<h2>Properties you’ll use</h2>
 			<p class="intro">Not every property, just the useful ones. Shopify’s <a href="https://shopify.dev/docs/api/liquid/objects" target="_blank" rel="noopener">reference</a> has the full lists.</p>
 			<div class="objects">
@@ -71,7 +71,7 @@
 							{#each object.props as prop (prop[0])}
 								<li class={{ hit: hit(prop) }}>
 									<span><code>{prop[0]}</code> <small>{prop[1]}</small></span>
-									{#if prop[2]}<span class="note">{prop[2]}</span>{/if}
+									{#if prop[2]}<span class="hint">{prop[2]}</span>{/if}
 								</li>
 							{/each}
 						</ul>
@@ -86,7 +86,7 @@
 		<p class="empty">Nothing here matches “{query}”. Shopify’s <a href="https://shopify.dev/docs/api/liquid/objects" target="_blank" rel="noopener">full reference</a> might have it.</p>
 	{/if}
 
-	<section id="metafields" hidden={!!term}>
+	<section class="section" id="metafields" hidden={!!term}>
 		<h2>Reading a metafield</h2>
 		<div class="pair">
 			<CodeBlock
@@ -115,7 +115,7 @@
 	li code { background: none; padding: 0; font-weight: 600; }
 	li small { color: var(--muted); font-size: 13px; }
 	li.hit { background: var(--chip); margin-inline: -10px; padding-inline: 10px; border-radius: 8px; }
-	.note { color: var(--muted); }
+	.hint { color: var(--muted); }
 	@media (max-width: 860px) { .objects { columns: 1; } }
 	@media (max-width: 480px) { dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 </style>
