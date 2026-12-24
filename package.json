@@ -1,7 +1,7 @@
 {
 	"name": "liquid-cheatsheet",
 	"private": true,
-	"license": "CC-BY-NC-SA-4.0",
+	"license": "(CC-BY-NC-SA-4.0 AND MIT)",
 	"version": "0.1.0",
 	"type": "module",
 	"imports": {

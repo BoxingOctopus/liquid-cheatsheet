@@ -51,8 +51,12 @@ the production domain automatically; set `SITE_URL` (for example `https://liquid
 
 [![CC BY-NC-SA 4.0](static/cc-by-nc-sa.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-Licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSE). The Shopify name
-and the Creative Commons badge belong to their owners and aren't covered by it.
+- **Code samples** are under the [MIT License](LICENSE-MIT), so you can paste them into a commercial theme. That covers
+  every Liquid, HTML, CSS, JavaScript and JSON sample shown on the site, and everything in `samples/`.
+- **Everything else** is under
+  [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSE).
+
+The Shopify name and the Creative Commons badge belong to their owners and aren't covered by either license.
 
 ---
 

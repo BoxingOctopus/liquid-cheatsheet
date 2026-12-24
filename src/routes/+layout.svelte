@@ -77,7 +77,8 @@
 					</a>
 					<p>
 						Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>, except
-						for trademarks and the Creative Commons badge.
+						for trademarks and the Creative Commons badge.<br />
+						Code samples: <a href="https://github.com/BoxingOctopus/liquid-cheatsheet/blob/main/LICENSE-MIT" target="_blank" rel="noopener">MIT</a>
 					</p>
 				</div>
 				<p class="mt-3">
