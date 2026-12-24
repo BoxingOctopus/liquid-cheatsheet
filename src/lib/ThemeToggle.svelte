@@ -1,6 +1,5 @@
 <script>
 	import { onMount } from 'svelte';
-	import { Button } from 'flowbite-svelte';
 	import { Sun, Moon } from '@lucide/svelte';
 
 	// Follows the system setting until the user picks a theme; the choice is then remembered.
@@ -32,6 +31,6 @@
 </script>
 
 <!-- The header is always dark, so the icon follows the page's theme from script, not a dark: variant. -->
-<Button color="alternative" size="xs" class="p-2" onclick={toggle} aria-label={label} title={label}>
+<button type="button" class="icon-btn" onclick={toggle} aria-label={label} title={label}>
 	{#if theme === 'dark'}<Sun size={18} aria-hidden="true" />{:else}<Moon size={18} aria-hidden="true" />{/if}
-</Button>
+</button>

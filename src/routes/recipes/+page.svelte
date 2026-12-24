@@ -18,14 +18,14 @@
 
 <StickyBar><SectionLinks {links} label="Recipes" /></StickyBar>
 
-<main class="wrap">
+<main id="main" class="wrap">
 	{#each recipeGroups as group (group.title)}
 		<div class="group" id={group.id}>
 			<h2>{group.title}</h2>
 			<SectionLinks links={group.recipes.map((r) => [r.id, r.title])} label="{group.title} recipes" />
 		</div>
 		{#each group.recipes as recipe (recipe.id)}
-			<section id={recipe.id}>
+			<section class="section" id={recipe.id}>
 				<div class="recipe">
 					<div class="about">
 						<h3>{recipe.title}</h3>
@@ -51,11 +51,9 @@
 
 <style>
 	.group { margin-top: 64px; scroll-margin-top: calc(var(--sticky-h, 60px) + 20px); }
-	.group h2 { font-size: 34px; }
 	section { padding-top: 26px; }
 	.recipe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 18px 36px; align-items: start; }
 	.about { display: grid; gap: 10px; }
-	h3 { font-size: 21px; }
 	ul { list-style: disc; padding-left: 18px; display: grid; gap: 8px; color: var(--muted); font-size: 15px; }
 	@media (min-width: 861px) { .about { position: sticky; top: calc(var(--sticky-h, 100px) + 20px); } }
 	@media (max-width: 860px) { .recipe { grid-template-columns: minmax(0, 1fr); } }

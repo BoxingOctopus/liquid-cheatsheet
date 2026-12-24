@@ -107,7 +107,7 @@
 
 <Banner title="Playground">Type Liquid, see what comes out. It runs in your browser against a small pretend shop, so you can’t break anything.</Banner>
 
-<main class="wrap">
+<main id="main" class="wrap">
 	<div class="bar">
 		<span class="flex flex-wrap gap-1.5">
 			{#each starters as s (s.name)}
@@ -141,13 +141,13 @@
 		</div>
 	</div>
 
-	<section>
+	<section class="section">
 		<h2>What’s in the shop</h2>
 		<p class="intro">Use <code>product</code>, <code>collection.products</code>, <code>cart</code>, <code>shop</code>, <code>template</code> and <code>routes</code>. <code>customer</code> is <code>nil</code>, because octopuses don’t log in.</p>
 		<div class="data"><CodeBlock lang="json" file="product" code={JSON.stringify(shopData.product, null, 2)} /></div>
 	</section>
 
-	<section>
+	<section class="section">
 		<h2>How close is it to Shopify?</h2>
 		<div class="pair">
 			<Callout title="Matches">
