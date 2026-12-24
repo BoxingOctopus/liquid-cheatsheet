@@ -1,0 +1,25 @@
+<div class="group group--{{ block.settings.direction }}">
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "Group",
+  "blocks": [{ "type": "@theme" }],
+  "settings": [
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Direction",
+      "options": [
+        { "value": "row", "label": "Row" },
+        { "value": "column", "label": "Column" }
+      ],
+      "default": "column"
+    }
+  ],
+  "presets": [
+    { "name": "Two callouts", "blocks": [{ "type": "callout" }, { "type": "callout" }] }
+  ]
+}
+{% endschema %}

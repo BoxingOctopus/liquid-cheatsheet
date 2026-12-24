@@ -1,0 +1,45 @@
+{% if cart == empty %}
+  <p>{{ 'cart.empty' | t }}</p>
+{% else %}
+  {% render 'free-shipping-bar', threshold: 7500 %}
+
+  <form action="{{ routes.cart_url }}" method="post">
+    {% for item in cart.items %}
+      <div class="line">
+        <a href="{{ item.url }}">{{ item.product.title }}</a>
+
+        {% unless item.product.has_only_default_variant %}
+          <small>{{ item.variant.title }}</small>
+        {% endunless %}
+
+        {% for property in item.properties %}
+          {% assign first_char = property.first | slice: 0 %}
+          {% if first_char != '_' and property.last != blank %}
+            <small>{{ property.first }}: {{ property.last }}</small>
+          {% endif %}
+        {% endfor %}
+
+        <input
+          type="number"
+          name="updates[]"
+          value="{{ item.quantity }}"
+          min="0"
+          aria-label="{{ 'cart.quantity' | t }}"
+        >
+
+        {% if item.original_line_price > item.final_line_price %}
+          <s>{{ item.original_line_price | money }}</s>
+        {% endif %}
+        <span>{{ item.final_line_price | money }}</span>
+      </div>
+    {% endfor %}
+
+    <p>{{ 'cart.total' | t }}: {{ cart.total_price | money_with_currency }}</p>
+    <button name="update">{{ 'cart.update' | t }}</button>
+    <button name="checkout">{{ 'cart.checkout' | t }}</button>
+  </form>
+{% endif %}
+
+{% schema %}
+{ "name": "Cart" }
+{% endschema %}

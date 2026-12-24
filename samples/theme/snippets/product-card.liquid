@@ -1,0 +1,23 @@
+{% doc %}
+  A product tile for grids and carousels.
+
+  @param {product} product - The product to show
+  @param {string} [class] - Extra CSS classes
+
+  @example
+  {% render 'product-card', product: product, class: 'is-wide' %}
+{% enddoc %}
+
+<article class="card {{ class }}">
+  <a href="{{ product.url }}">
+    {% render 'responsive-image',
+      image: product.featured_image,
+      sizes: '(min-width: 750px) 25vw, 50vw'
+    %}
+    <h3>{{ product.title }}</h3>
+  </a>
+  {% render 'price', product: product %}
+  {% unless product.available %}
+    <span class="badge">{{ 'products.sold_out' | t }}</span>
+  {% endunless %}
+</article>

@@ -1,0 +1,28 @@
+<h1>{{ product.title }}</h1>
+
+{% render 'responsive-image',
+  image: product.featured_image,
+  sizes: '(min-width: 750px) 50vw, 100vw',
+  eager: true
+%}
+
+{% render 'price', product: product %}
+{% render 'variant-form', product: product %}
+{% render 'ink-specs', product: product %}
+
+{{ product.description }}
+
+{% comment %} Blocks the merchant adds in the theme editor land here. {% endcomment %}
+{% content_for 'blocks' %}
+
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
+{% schema %}
+{
+  "name": "Product",
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

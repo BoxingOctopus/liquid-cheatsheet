@@ -1,0 +1,14 @@
+<div class="callout" {{ block.shopify_attributes }}>
+  {{ block.settings.text }}
+</div>
+
+{% schema %}
+{
+  "name": "Callout",
+  "tag": null,
+  "settings": [
+    { "type": "richtext", "id": "text", "label": "Text" }
+  ],
+  "presets": [{ "name": "Callout" }]
+}
+{% endschema %}

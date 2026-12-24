@@ -1,0 +1,21 @@
+{% doc %}
+  @param {link[]} links - Links from a menu, or a link's child links
+{% enddoc %}
+
+{% if links != blank %}
+  <ul>
+    {% for link in links %}
+      <li>
+        <a
+          href="{{ link.url }}"
+          {% if link.current %}aria-current="page"{% endif %}
+        >
+          {{- link.title | escape -}}
+        </a>
+        {% if link.levels > 0 %}
+          {% render 'menu', links: link.links %}
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

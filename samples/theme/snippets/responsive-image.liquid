@@ -1,0 +1,30 @@
+{% doc %}
+  @param {image} image - The image to show
+  @param {string} [sizes] - The sizes attribute
+  @param {boolean} [eager] - true for images above the fold
+{% enddoc %}
+
+{% if image != blank %}
+  {% liquid
+    assign loading = 'lazy'
+    assign priority = 'auto'
+    if eager
+      assign loading = 'eager'
+      assign priority = 'high'
+    endif
+    assign sizes = sizes | default: '100vw'
+    assign alt = image.alt | escape
+  %}
+  {{
+    image
+    | image_url: width: 1600
+    | image_tag:
+      widths: '320, 640, 960, 1280, 1600',
+      sizes: sizes,
+      loading: loading,
+      fetchpriority: priority,
+      alt: alt
+  }}
+{% else %}
+  {{ 'product-1' | placeholder_svg_tag }}
+{% endif %}

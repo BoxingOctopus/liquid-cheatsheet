@@ -1,0 +1,39 @@
+{% doc %}
+  @param {product} product - The product to sell
+{% enddoc %}
+
+{% assign current = product.selected_or_first_available_variant %}
+
+{% form 'product', product, data-url: product.url, data-section: section.id %}
+  <input type="hidden" name="id" value="{{ current.id }}">
+
+  {% unless product.has_only_default_variant %}
+    {% for option in product.options_with_values %}
+      <fieldset>
+        <legend>{{ option.name }}</legend>
+        {% for value in option.values %}
+          <label>
+            <input
+              type="radio"
+              name="{{ option.name | escape }}"
+              value="{{ value | escape }}"
+              data-option-value-id="{{ value.id }}"
+              {% if value.selected %}checked{% endif %}
+            >
+            {{ value }}
+            {% unless value.available %}({{ 'products.sold_out' | t }}){% endunless %}
+          </label>
+        {% endfor %}
+      </fieldset>
+    {% endfor %}
+  {% endunless %}
+
+  <button name="add" {% unless current.available %}disabled{% endunless %}>
+    {% if current.available %}
+      {{ 'products.add' | t }}
+    {% else %}
+      {{ 'products.sold_out' | t }}
+    {% endif %}
+  </button>
+  {{ form | payment_button }}
+{% endform %}

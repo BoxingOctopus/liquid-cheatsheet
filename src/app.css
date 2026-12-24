@@ -1,0 +1,172 @@
+/* Shared styles: Tailwind CSS v4 + Flowbite Svelte, with the site's own colour scheme.
+   The look: bottle-green glass, mint paper, and one colour code used everywhere —
+   lime for {{ output }}, sky for {% logic %}, apricot for filters. */
+@import 'tailwindcss';
+@source '../node_modules/flowbite-svelte/dist';
+
+/* Dark mode follows the site's theme toggle (data-theme on <html>), or the system setting when no
+   choice is saved. The header is always dark: it carries its own data-theme="dark". */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme='light']), :root:not([data-theme='light']) *) {
+      @slot;
+    }
+  }
+}
+
+/* Flowbite builds every component from white, gray and primary, so those are remapped here. */
+@theme {
+  --font-sans: 'Instrument Sans Variable', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-display: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  --color-white: #f8fcf7;
+  --color-gray-50: #f1f8f1;
+  --color-gray-100: #e6f1e7;
+  --color-gray-200: #c9dccf;
+  --color-gray-300: #aec7b7;
+  --color-gray-400: #93b3a1;
+  --color-gray-500: #547264;
+  --color-gray-600: #2f5444;
+  --color-gray-700: #1d4435;
+  --color-gray-800: #0f3327;
+  --color-gray-900: #0a2a20;
+  --color-gray-950: #061d16;
+
+  --color-primary-50: #eef8e4;
+  --color-primary-100: #dcf1c8;
+  --color-primary-200: #c5e8a0;
+  --color-primary-300: #b6ea6f;
+  --color-primary-400: #a5dc5c;
+  --color-primary-500: #7ab55c;
+  --color-primary-600: #0b6b4b;
+  --color-primary-700: #0b6b4b;
+  --color-primary-800: #08563c;
+  --color-primary-900: #063c2b;
+}
+
+/* Theme-aware tokens as utilities: bg-page, bg-surface, text-fg, text-muted, border-rule, … */
+@theme inline {
+  --color-page: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-output: var(--output);
+  --color-logic: var(--logic);
+  --color-filter: var(--filter);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+}
+
+:root {
+  --bg: #e9f4ea;
+  --surface: #f8fcf7;
+  --fg: #0f2b20;
+  --muted: #486558;
+  --rule: #c5dacc;
+  --accent: #0b6b4b;
+  --chip: #d9eadc;
+  --output: #3f6d08;
+  --logic: #0f5c9c;
+  --filter: #a3430c;
+  --warn: #a3330c;
+  --warn-bg: #fae6d9;
+  color-scheme: light;
+
+  /* Code sits in bottle glass in both themes. */
+  --glass: #0a2a20;
+  --glass-rule: #1d4435;
+  --glass-fg: #e2f3e6;
+  --glass-muted: #8fb3a0;
+  --hl-out: #b6ea6f;
+  --hl-tag: #8ccfff;
+  --hl-filter: #ffb98a;
+  --hl-str: #f3e3a0;
+  --hl-num: #ffa9b4;
+  --hl-html: #86a998;
+  --hl-com: #86a998;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #061d16; --surface: #0b271d; --fg: #e2f3e6; --muted: #93b3a1; --rule: #1d4435; --accent: #b6ea6f;
+    --chip: #14392c; --output: #b6ea6f; --logic: #8ccfff; --filter: #ffb98a; --warn: #ffb08a; --warn-bg: #33211a;
+    --glass: #0a2a20; color-scheme: dark;
+  }
+}
+[data-theme='dark'] {
+  --bg: #061d16; --surface: #0b271d; --fg: #e2f3e6; --muted: #93b3a1; --rule: #1d4435; --accent: #b6ea6f;
+  --chip: #14392c; --output: #b6ea6f; --logic: #8ccfff; --filter: #ffb98a; --warn: #ffb08a; --warn-bg: #33211a;
+  --glass: #0a2a20; color-scheme: dark;
+}
+
+/* Element defaults. In a layer, so Flowbite's utility classes override them. */
+@layer base {
+  [hidden] { display: none !important; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  h1 { font-weight: 750; font-size: clamp(38px, 7vw, 68px); line-height: 0.98; letter-spacing: -0.03em; }
+  h2 { font-weight: 700; font-size: 28px; line-height: 1.15; letter-spacing: -0.015em; }
+  h3 { font-weight: 650; font-size: 18px; line-height: 1.25; }
+  p { max-width: 68ch; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:not([class]) { text-decoration: underline; }
+  code, kbd { font-family: var(--font-mono); font-size: 0.88em; font-variant-ligatures: none; }
+  :not(pre) > code { background: var(--chip); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  strong, b { font-weight: 650; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+}
+
+@layer components {
+  .wrap { max-width: 1080px; margin-inline: auto; padding-inline: max(18px, env(safe-area-inset-left, 0px)) max(18px, env(safe-area-inset-right, 0px)); }
+
+  /* The always-dark top of each page. It ends in a liquid surface (Wave.svelte). */
+  .top { background: var(--glass); color: var(--fg); }
+
+  .sticky-bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px; padding-block: 10px; }
+  @media (max-width: 640px) {
+    .toc { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  }
+
+  section { padding-block: 48px 0; display: grid; gap: 18px; scroll-margin-top: calc(var(--sticky-h, 60px) - 24px); }
+  /* Let grid children shrink, so a wide line that scrolls on its own can't widen the page. */
+  section > *, .cards > *, .pair > * { min-width: 0; }
+  .intro { color: var(--muted); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; align-items: start; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; align-items: start; }
+  .font-mono { font-variant-ligatures: none; }
+  .stack { display: grid; gap: 12px; min-width: 0; align-content: start; }
+  .empty { color: var(--muted); padding-block: 40px; }
+
+  /* Diagrams share one frame. Wide ones scroll inside it on small screens. */
+  .diagram { background: var(--surface); border: 1px solid var(--rule); border-radius: 18px; padding: 20px; overflow-x: auto; margin: 0; }
+  .diagram figcaption { color: var(--muted); font-size: 14px; margin-top: 14px; max-width: 70ch; }
+
+  /* Reference tables stack into cards on phones instead of scrolling sideways. */
+  .ref-table td, .ref-table th { vertical-align: top; }
+  .ref-table td { overflow-wrap: anywhere; }
+
+  /* Syntax highlighting tokens (src/lib/highlight.js) */
+  .hl-out { color: var(--hl-out); font-weight: 600; }
+  .hl-tag { color: var(--hl-tag); font-weight: 600; }
+  .hl-filter { color: var(--hl-filter); }
+  .hl-str { color: var(--hl-str); }
+  .hl-num { color: var(--hl-num); }
+  .hl-html { color: var(--hl-html); }
+  .hl-com { color: var(--hl-com); font-style: italic; }
+}
+
+/* Outside the layers, so it beats Flowbite's table padding on phones. */
+@media (max-width: 720px) {
+  .ref-table :is(table, tbody, tr, td) { display: block; width: auto; }
+  .ref-table thead { display: none; }
+  .ref-table tr { padding-block: 12px; }
+  .ref-table td { padding-block: 4px; }
+}

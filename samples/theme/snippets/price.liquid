@@ -1,0 +1,26 @@
+{% doc %}
+  @param {product} product - The product to price
+{% enddoc %}
+
+{% liquid
+  assign price = product.price
+  assign was = product.compare_at_price
+  assign on_sale = false
+  if was > price
+    assign on_sale = true
+    assign saved = was | minus: price
+    assign percent = saved | times: 100.0 | divided_by: was | round
+  endif
+%}
+
+<p class="price">
+  {% if on_sale %}
+    <s>{{ was | money }}</s>
+    <strong>{{ price | money }}</strong>
+    <span>-{{ percent }}%</span>
+  {% elsif product.price_varies %}
+    {{ 'products.from' | t }} {{ product.price_min | money }}
+  {% else %}
+    {{ price | money }}
+  {% endif %}
+</p>

@@ -1,0 +1,347 @@
+{
+  "gem": "5.14.1",
+  "results": {
+    "{% assign ink = 'Squid' %}\n{{ ink }}": {
+      "output": "\nSquid"
+    },
+    "{% capture label %}\n  {{ product.title }} ({{ product.tags.first }})\n{% endcapture %}\n{{ label }}": {
+      "output": "\n\n  Midnight Squid (blue)\n"
+    },
+    "{% increment n %} {% increment n %} {% increment n %}": {
+      "output": "0 1 2"
+    },
+    "{% decrement n %} {% decrement n %}": {
+      "output": "-1 -2"
+    },
+    "{% if product.price > 5000 %}\n  Fancy\n{% elsif product.available %}\n  In stock\n{% else %}\n  Sold out\n{% endif %}": {
+      "output": "\n  In stock\n"
+    },
+    "{% unless product.available %}\n  Sold out\n{% else %}\n  Ready to ship\n{% endunless %}": {
+      "output": "\n  Ready to ship\n"
+    },
+    "{% case product.type %}\n  {% when 'Pen' %}\n    Writes\n  {% when 'Bottled ink', 'Cartridge' %}\n    Spills\n  {% else %}\n    Unknown\n{% endcase %}": {
+      "output": "\n    Spills\n  "
+    },
+    "{% for tag in product.tags %}\n  {{ forloop.index }}. {{ tag }}\n{% endfor %}": {
+      "output": "\n  1. blue\n\n  2. bestseller\n\n  3. fountain-pen\n"
+    },
+    "{% for tag in product.nope %}\n  {{ tag }}\n{% else %}\n  Nothing here\n{% endfor %}": {
+      "output": "\n  Nothing here\n"
+    },
+    "{% for i in (1..9) limit: 2 offset: 5 %}\n  {{ i }}\n{% endfor %}\n{% for i in (1..2) reversed %}\n  {{ i }}\n{% endfor %}": {
+      "output": "\n  6\n\n  7\n\n\n  2\n\n  1\n"
+    },
+    "{% for i in (1..9) %}\n  {% if i > 3 %}{% break %}{% endif %}\n  {{ i }}\n{% endfor %}": {
+      "output": "\n  \n  1\n\n  \n  2\n\n  \n  3\n\n  "
+    },
+    "{% for p in collection.products %}\n  {% cycle 'odd', 'even' %}\n{% endfor %}": {
+      "output": "\n  odd\n\n  even\n\n  odd\n\n  even\n"
+    },
+    "<table>\n{% tablerow i in (1..3) cols: 2 %}{{ i }}{% endtablerow %}\n</table>": {
+      "output": "<table>\n<tr class=\"row1\">\n<td class=\"col1\">1</td><td class=\"col2\">2</td></tr>\n<tr class=\"row2\"><td class=\"col1\">3</td></tr>\n\n</table>"
+    },
+    "{% liquid\n  assign saved = product.compare_at_price | minus: product.price\n  if saved > 0\n    echo 'Save '\n    echo saved | divided_by: 100\n  endif\n%}": {
+      "output": "Save 6"
+    },
+    "{% # A quick note to self %}\n{% comment %}\n  Longer notes. {{ product.title }} won't print.\n{% endcomment %}\nInk": {
+      "output": "\n\nInk"
+    },
+    "{% raw %}{{ handlebars.go.here }}{% endraw %}": {
+      "output": "{{ handlebars.go.here }}"
+    },
+    "{{ product.title }}\n{{ product['title'] }}\n{% assign key = 'title' %}\n{{ product[key] }}": {
+      "output": "Midnight Squid\nMidnight Squid\n\nMidnight Squid"
+    },
+    "{{ product.tags[0] }}\n{{ product.tags[-1] }}\n{{ product.tags.size }} tags": {
+      "output": "blue\nfountain-pen\n3 tags"
+    },
+    "{% assign name = 'shop' %}\n{{ self[name].name }}": {
+      "output": "\nOctopus Ink Co."
+    },
+    "{% if product.tags contains 'blue' %}Tag{% endif %}\n{% if product.title contains 'Squid' %}Text{% endif %}": {
+      "output": "Tag\nText"
+    },
+    "{% if false and false or true %}yes{% else %}no{% endif %}": {
+      "output": "no"
+    },
+    "<b>\n  {% if true %}\n  ink\n  {% endif %}\n</b>": {
+      "output": "<b>\n  \n  ink\n  \n</b>"
+    },
+    "<b>\n  {%- if true -%}\n  ink\n  {%- endif -%}\n</b>": {
+      "output": "<b>ink</b>"
+    },
+    "{% for i in (1..3) %}{% if i == 2 %}{% continue %}{% endif %}{{ i }} {% endfor %}": {
+      "output": "1 3 "
+    },
+    "{% echo product.title | upcase %}": {
+      "output": "MIDNIGHT SQUID"
+    },
+    "{{ 'ink' | append: '.jpg' }}": {
+      "output": "ink.jpg"
+    },
+    "{{ 'ink' | prepend: 'squid-' }}": {
+      "output": "squid-ink"
+    },
+    "{{ 'HELLO World' | capitalize }}": {
+      "output": "Hello world"
+    },
+    "{{ 'ink' | upcase }}": {
+      "output": "INK"
+    },
+    "{{ 'INK' | downcase }}": {
+      "output": "ink"
+    },
+    "{{ 'a-b-a' | replace: 'a', 'X' }}": {
+      "output": "X-b-X"
+    },
+    "{{ 'a-b-a' | replace_first: 'a', 'X' }}": {
+      "output": "X-b-a"
+    },
+    "{{ 'a-b-a' | replace_last: 'a', 'X' }}": {
+      "output": "a-b-X"
+    },
+    "{{ 'a-b-a' | remove: 'a' }}": {
+      "output": "-b-"
+    },
+    "{{ 'a-b-a' | remove_first: 'a-' }}": {
+      "output": "b-a"
+    },
+    "{{ 'a-b-a' | remove_last: '-a' }}": {
+      "output": "a-b"
+    },
+    "{% assign tags = 'red,blue' | split: ',' %}{{ tags[1] }}": {
+      "output": "blue"
+    },
+    "{{ 'liquid' | slice: 1, 3 }}": {
+      "output": "iqu"
+    },
+    "{{ 'Midnight Squid' | truncate: 11 }}": {
+      "output": "Midnight..."
+    },
+    "{{ 'one two three' | truncatewords: 2 }}": {
+      "output": "one two..."
+    },
+    "[{{ '  ink  ' | strip }}]": {
+      "output": "[ink]"
+    },
+    "[{{ '  ink ' | lstrip }}]": {
+      "output": "[ink ]"
+    },
+    "[{{ ' ink  ' | rstrip }}]": {
+      "output": "[ ink]"
+    },
+    "{{ '<b>Bold</b> ink' | strip_html }}": {
+      "output": "Bold ink"
+    },
+    "{% capture t %}a\nb{% endcapture %}{{ t | strip_newlines }}": {
+      "output": "ab"
+    },
+    "{% capture t %}a\nb{% endcapture %}{{ t | newline_to_br }}": {
+      "output": "a<br />\nb"
+    },
+    "{{ '<b>&' | escape }}": {
+      "output": "&lt;b&gt;&amp;"
+    },
+    "{{ '&lt; & >' | escape_once }}": {
+      "output": "&lt; &amp; &gt;"
+    },
+    "{{ 'ink & pen' | url_encode }}": {
+      "output": "ink+%26+pen"
+    },
+    "{{ 'ink+%26+pen' | url_decode }}": {
+      "output": "ink & pen"
+    },
+    "{{ 'ink' | base64_encode }}": {
+      "output": "aW5r"
+    },
+    "{{ 'aW5r' | base64_decode }}": {
+      "output": "ink"
+    },
+    "{{ 'ink??>' | base64_url_safe_encode }}": {
+      "output": "aW5rPz8-"
+    },
+    "{{ 'aW5rPz8-' | base64_url_safe_decode }}": {
+      "output": "ink??>"
+    },
+    "{{ 2400 | plus: 100 }}": {
+      "output": "2500"
+    },
+    "{{ 2400 | minus: 400 }}": {
+      "output": "2000"
+    },
+    "{{ 2400 | times: 3 }}": {
+      "output": "7200"
+    },
+    "{{ 10 | divided_by: 4 }} or {{ 10 | divided_by: 4.0 }}": {
+      "output": "2 or 2.5"
+    },
+    "{{ 10 | modulo: 4 }}": {
+      "output": "2"
+    },
+    "{{ 3.14159 | round: 2 }}": {
+      "output": "3.14"
+    },
+    "{{ 4.2 | ceil }}": {
+      "output": "5"
+    },
+    "{{ 4.8 | floor }}": {
+      "output": "4"
+    },
+    "{{ -5 | abs }}": {
+      "output": "5"
+    },
+    "{{ -300 | at_least: 0 }}": {
+      "output": "0"
+    },
+    "{{ 140 | at_most: 100 }}": {
+      "output": "100"
+    },
+    "{{ collection.products | size }}": {
+      "output": "4"
+    },
+    "{{ product.tags | first }}": {
+      "output": "blue"
+    },
+    "{{ product.tags | last }}": {
+      "output": "fountain-pen"
+    },
+    "{{ product.tags | join: ', ' }}": {
+      "output": "blue, bestseller, fountain-pen"
+    },
+    "{{ collection.products | map: 'handle' | join: ' ' }}": {
+      "output": "midnight-squid kelp-forest coral-blush glass-dip-pen"
+    },
+    "{{ collection.products | where: 'type', 'Pen' | map: 'title' }}": {
+      "output": "Glass Dip Pen"
+    },
+    "{{ collection.products | reject: 'available' | map: 'title' }}": {
+      "output": "coral blush"
+    },
+    "{% assign p = collection.products | find: 'handle', 'kelp-forest' %}{{ p.title }}": {
+      "output": "Kelp Forest"
+    },
+    "{{ collection.products | find_index: 'handle', 'coral-blush' }}": {
+      "output": "2"
+    },
+    "{{ collection.products | has: 'type', 'Pen' }}": {
+      "output": "true"
+    },
+    "{{ cart.items | sum: 'quantity' }}": {
+      "output": "3"
+    },
+    "{{ collection.products | sort: 'title' | map: 'title' | join: ', ' }}": {
+      "output": "Glass Dip Pen, Kelp Forest, Midnight Squid, coral blush"
+    },
+    "{{ collection.products | sort_natural: 'title' | map: 'title' | join: ', ' }}": {
+      "output": "coral blush, Glass Dip Pen, Kelp Forest, Midnight Squid"
+    },
+    "{{ product.tags | reverse | join: ' ' }}": {
+      "output": "fountain-pen bestseller blue"
+    },
+    "{{ collection.products | map: 'vendor' | uniq | join: ', ' }}": {
+      "output": "Octopus Ink Co., Tentacle Tools"
+    },
+    "{{ collection.products | map: 'compare_at_price' | compact | size }}": {
+      "output": "1"
+    },
+    "{% assign more = 'a,b' | split: ',' %}{{ product.tags | concat: more | size }}": {
+      "output": "5"
+    },
+    "{{ customer.first_name | default: 'friend' }}": {
+      "output": "friend"
+    },
+    "{{ '2026-12-24' | date: '%B %-d, %Y' }}": {
+      "output": "December 24, 2026"
+    },
+    "{% if true or false and false %}T{% else %}F{% endif %}": {
+      "output": "T"
+    },
+    "{% if \"\" %}T{% endif %}{% if 0 %}T{% endif %}{% if customer %}T{% else %}F{% endif %}": {
+      "output": "TTF"
+    },
+    "{% if cart.note == blank %}T{% endif %}{% if cart.note == empty %}T{% endif %}{% if customer == blank %}T{% endif %}{% if customer == empty %}T{% else %}F{% endif %}": {
+      "output": "TTTF"
+    },
+    "{% if \"  \" == blank %}T{% endif %}{% if \"  \" == empty %}T{% else %}F{% endif %}{% if false == blank %}T{% endif %}": {
+      "output": "TFT"
+    },
+    "{{ false | default: true }} {{ false | default: true, allow_false: true }} {{ 0 | default: 5 }}": {
+      "output": "true false 0"
+    },
+    "{{ 7 | divided_by: 2 }} {{ -7 | divided_by: 2 }} {{ 7 | divided_by: 2.0 }} {{ 7.0 | divided_by: 2 }}": {
+      "output": "3 -4 3.5 3.5"
+    },
+    "{{ 5 | divided_by: 0 }}": {
+      "error": "Liquid error: divided by 0"
+    },
+    "{{ -7 | modulo: 3 }}": {
+      "output": "2"
+    },
+    "{{ 600 | times: 100.0 | divided_by: 3000 | round }}": {
+      "output": "20"
+    },
+    "{% increment c %}{% increment c %}{% decrement c %}{{ c }}": {
+      "output": "0111"
+    },
+    "{% for i in (1..9) limit:3 %}{{ i }}{% endfor %}|{% for i in (1..9) limit:3 offset:continue %}{{ i }}{% endfor %}": {
+      "output": "123|456"
+    },
+    "{% for i in (1..3) %}{{ forloop.index0 }}{{ forloop.rindex }}{{ forloop.rindex0 }}{{ forloop.first }}{{ forloop.last }} {% endfor %}": {
+      "output": "032truefalse 121falsefalse 210falsetrue "
+    },
+    "{% for i in (1..2) %}{% for j in (1..2) %}{{ forloop.parentloop.index }}{{ j }} {% endfor %}{% endfor %}": {
+      "output": "11 12 21 22 "
+    },
+    "{% for c in \"abc\" %}[{{ c }}]{% endfor %}": {
+      "output": "[abc]"
+    },
+    "{{ \"abc\" | split: \"\" | size }}": {
+      "output": "3"
+    },
+    "{{ \"Midnight Squid\" | truncate: 9, \"\" }}": {
+      "output": "Midnight "
+    },
+    "{{ collection.products.first.title }} {{ collection.products.last.title }} {{ collection.products.size }}": {
+      "output": "Midnight Squid Glass Dip Pen 4"
+    },
+    "{% doc %} @param {string} a {{ nope }} {% enddoc %}x": {
+      "output": "x"
+    },
+    "{{ self[\"product\"][\"title\"] }}": {
+      "output": "Midnight Squid"
+    },
+    "{% if \"abc\" contains \"B\" %}T{% else %}F{% endif %}": {
+      "output": "F"
+    },
+    "{% if (true) %}T{% endif %}": {
+      "error": "Liquid syntax error: Expected dotdot but found close_round in \"(true)\""
+    },
+    "{% if true && false %}T{% endif %}": {
+      "error": "Liquid syntax error: Unexpected character & in \"true && false\""
+    },
+    "{% if !true %}T{% endif %}": {
+      "error": "Liquid syntax error: Unexpected character ! in \"!true\""
+    },
+    "{% if not true %}T{% endif %}": {
+      "error": "Liquid syntax error: Expected end_of_string but found id in \"not true\""
+    },
+    "{% if product.tags | size > 1 %}T{% endif %}": {
+      "error": "Liquid syntax error: Expected end_of_string but found pipe in \"product.tags | size > 1\""
+    },
+    "{% assign x = true and false %}{{ x }}": {
+      "error": "Liquid syntax error: Expected end_of_string but found id in \"x = true and false\""
+    },
+    "{% assign x = product.price > 5 %}{{ x }}": {
+      "error": "Liquid syntax error: Expected end_of_string but found comparison in \"x = product.price > 5\""
+    },
+    "{{ product.price > 5 }}": {
+      "error": "Liquid syntax error: Expected end_of_string but found comparison in \"{{ product.price > 5 }}\""
+    },
+    "{{ [key] }}": {
+      "error": "Liquid syntax error: Bare bracket access is not allowed. Use self['...'] instead in \"{{ [key] }}\""
+    },
+    "{% if product.available %}never closed": {
+      "error": "Liquid syntax error: 'if' tag was never closed"
+    }
+  }
+}

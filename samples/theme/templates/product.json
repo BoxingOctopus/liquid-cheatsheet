@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "note": {
+          "type": "callout",
+          "settings": { "text": "<p>Shake well before writing.</p>" }
+        }
+      },
+      "block_order": ["note"]
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": { "heading": "More ink", "limit": 4 }
+    }
+  },
+  "order": ["main", "featured"]
+}

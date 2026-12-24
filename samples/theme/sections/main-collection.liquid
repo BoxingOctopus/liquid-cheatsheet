@@ -1,0 +1,43 @@
+<h1>{{ collection.title }}</h1>
+
+{% assign sort_by = collection.sort_by | default: collection.default_sort_by %}
+<form>
+  <label for="sort">{{ 'collections.sort' | t }}</label>
+  <select id="sort" name="sort_by" onchange="this.form.submit()">
+    {% for option in collection.sort_options %}
+      <option
+        value="{{ option.value }}"
+        {% if option.value == sort_by %}selected{% endif %}
+      >
+        {{ option.name }}
+      </option>
+    {% endfor %}
+  </select>
+</form>
+
+{% assign per_page = section.settings.per_page %}
+{% paginate collection.products by per_page %}
+  <ul class="grid">
+    {% for product in collection.products %}
+      <li>{% render 'product-card', product: product %}</li>
+    {% endfor %}
+  </ul>
+  {% render 'pagination', paginate: paginate %}
+{% endpaginate %}
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    }
+  ]
+}
+{% endschema %}

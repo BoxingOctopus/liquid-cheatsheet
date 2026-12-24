@@ -1,0 +1,33 @@
+{
+  "general": {
+    "home": "Home",
+    "country": "Country",
+    "breadcrumbs": "Breadcrumbs",
+    "pagination": "Pages"
+  },
+  "products": {
+    "add": "Add to cart",
+    "sold_out": "Sold out",
+    "from": "From",
+    "volume": "Volume",
+    "pairs_with": "Pairs with",
+    "bottles": {
+      "one": "{{ count }} bottle",
+      "other": "{{ count }} bottles"
+    }
+  },
+  "collections": {
+    "empty": "Nothing here yet.",
+    "sort": "Sort by"
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty.",
+    "quantity": "Quantity",
+    "total": "Total",
+    "update": "Update",
+    "checkout": "Check out",
+    "shipping_remaining": "Spend {{ amount }} more for free shipping.",
+    "shipping_free": "You have free shipping."
+  }
+}

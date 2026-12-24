@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 152">
+	<style>
+		/* One drip, under five seconds: motion that never stops would need a pause button. */
+		@media (prefers-reduced-motion: no-preference) {
+			.drop { transform-origin: 64px 2px; animation: drip 4s 0.6s; }
+			.ink { animation: slosh 4s 0.6s ease-in-out; }
+		}
+		@keyframes drip {
+			0% { transform: none; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+			18%, 60% { transform: translateY(102px); animation-timing-function: step-end; }
+			61% { transform: scale(0); animation-timing-function: ease-out; }
+			100% { transform: none; }
+		}
+		@keyframes slosh {
+			0%, 13%, 55%, 100% { transform: none; }
+			21% { transform: translate(-3px, -4px); }
+			31% { transform: translate(3px, 2px); }
+			42% { transform: translate(-1px, -1px); }
+		}
+	</style>
+	<path class="drop" d="M64 2c8 11 13 17.500 13 24.500a13 13 0 0 1-26 0C51 19.500 56 13 64 2z" fill="#b6ea6f" />
+	<clipPath id="glass"><circle cx="64" cy="102" r="44" /></clipPath>
+	<g clip-path="url(#glass)">
+		<path class="ink" d="M10 92c14-7 30-7 42-1s26 7 38 1 20-5 28-2v66H10z" fill="#b6ea6f" />
+	</g>
+	<path d="M50 57v5.500a44 44 0 1 0 28 0V57" fill="none" stroke="#e2f3e6" stroke-width="7" stroke-linejoin="round" />
+	<path d="M43 54h42" stroke="#e2f3e6" stroke-width="9" stroke-linecap="round" />
+	<path d="M57 100c-7 0-3.500 11-10 11 6.500 0 3 11 10 11M71 100c7 0 3.500 11 10 11-6.500 0-3 11-10 11" fill="none" stroke="#0a2a20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

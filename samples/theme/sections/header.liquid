@@ -1,0 +1,16 @@
+<header class="site-header">
+  <a href="{{ routes.root_url }}">{{ shop.name }}</a>
+  {% render 'menu', links: section.settings.menu.links %}
+  {% render 'localization-form' %}
+  {% render 'cart-count' %}
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

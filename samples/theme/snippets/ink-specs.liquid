@@ -1,0 +1,20 @@
+{% doc %}
+  @param {product} product - The product whose metafields to list
+{% enddoc %}
+
+{% assign specs = product.metafields.specs %}
+
+<dl>
+  {% if specs.volume != blank %}
+    <dt>{{ 'products.volume' | t }}</dt>
+    <dd>{{ specs.volume | metafield_tag }}</dd>
+  {% endif %}
+
+  {% assign pairings = specs.pairs_with.value %}
+  {% if pairings != blank %}
+    <dt>{{ 'products.pairs_with' | t }}</dt>
+    {% for item in pairings %}
+      <dd><a href="{{ item.url }}">{{ item.title }}</a></dd>
+    {% endfor %}
+  {% endif %}
+</dl>

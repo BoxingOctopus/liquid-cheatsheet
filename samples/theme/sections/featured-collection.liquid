@@ -1,0 +1,50 @@
+{% liquid
+  assign collection = section.settings.collection
+  assign limit = section.settings.limit
+%}
+
+<h2>{{ section.settings.heading | escape }}</h2>
+
+<ul class="grid">
+  {% for product in collection.products limit: limit %}
+    <li>{% render 'product-card', product: product, class: 'is-featured' %}</li>
+  {% else %}
+    <li>{{ 'collections.empty' | t }}</li>
+  {% endfor %}
+</ul>
+
+{% stylesheet %}
+  .featured-collection h2 { text-wrap: balance; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "tag": "section",
+  "class": "featured-collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Fresh ink"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [{ "name": "Featured collection" }],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

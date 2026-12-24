@@ -1,0 +1,17 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Octopus Ink",
+    "theme_version": "1.0.0",
+    "theme_author": "Boxing Octopus Creative",
+    "theme_documentation_url": "https://boxingoctop.us",
+    "theme_support_url": "https://boxingoctop.us"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "color", "id": "ink_color", "label": "Ink colour", "default": "#1B3A6B" },
+      { "type": "font_picker", "id": "heading_font", "label": "Heading font", "default": "work_sans_n4" }
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+{% liquid
+  assign heading = settings.heading_font
+  assign heading_bold = heading | font_modify: 'weight', 'bold'
+%}
+
+{% style %}
+  {{ heading | font_face: font_display: 'swap' }}
+  {{ heading_bold | font_face: font_display: 'swap' }}
+
+  :root {
+    --font-heading: {{ heading.family }}, {{ heading.fallback_families }};
+    --color-ink: {{ settings.ink_color }};
+    --color-ink-soft: {{ settings.ink_color | color_modify: 'alpha', 0.2 }};
+    --color-ink-dark: {{ settings.ink_color | color_darken: 15 }};
+  }
+{% endstyle %}

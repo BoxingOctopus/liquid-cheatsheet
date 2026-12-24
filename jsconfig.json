@@ -1,0 +1,12 @@
+{
+	"extends": "$app/tsconfig",
+	"include": ["src", "tests", "scripts", "vite.config.js"],
+	"exclude": ["src/service-worker"],
+	"compilerOptions": {
+		"allowJs": true,
+		"checkJs": true,
+		"strict": true,
+		"types": ["$app/types", "node"]
+	},
+	"contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }]
+}
