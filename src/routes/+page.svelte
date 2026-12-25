@@ -1,4 +1,5 @@
 <script>
+	import About from '#lib/About.svelte';
 	import Banner from '#lib/Banner.svelte';
 	import Seo from '#lib/Seo.svelte';
 	import StickyBar from '#lib/StickyBar.svelte';
@@ -12,6 +13,7 @@
 	import EvalOrder from '#lib/diagrams/EvalOrder.svelte';
 	import Loop from '#lib/diagrams/Loop.svelte';
 	import { Table, TableHead, TableHeadCell, TableBody, TableBodyRow, TableBodyCell, Badge } from 'flowbite-svelte';
+	import { about } from '#lib/about.js';
 	import { examples } from '#lib/examples.js';
 	import { tagGroups } from '#lib/tags.js';
 	import { filterCount } from '#lib/filters.js';
@@ -29,7 +31,7 @@
 	let shown = $derived(groups.reduce((n, g) => n + g.shown.length, 0));
 
 	const links = /** @type {Array<[string, string]>} */ ([
-		['syntax', 'Syntax'], ['truth', 'True or false'], ['operators', 'Operators'], ['loops', 'Loops'], ['whitespace', 'Whitespace'],
+		['what-and-why', 'What & why'], ['syntax', 'Syntax'], ['truth', 'True or false'], ['operators', 'Operators'], ['loops', 'Loops'], ['whitespace', 'Whitespace'],
 		...tagGroups.map((g) => /** @type {[string, string]} */ ([g.id, g.short ?? g.title])), ['gotchas', 'Gotchas']
 	]);
 
@@ -105,6 +107,11 @@
 
 <main id="main" class="wrap">
 	<div hidden={!!term}>
+		<section class="section" id="what-and-why">
+			<h2>{about.title}</h2>
+			<About />
+		</section>
+
 		<section class="section" id="syntax">
 			<h2>Syntax in one minute</h2>
 			<Anatomy />
